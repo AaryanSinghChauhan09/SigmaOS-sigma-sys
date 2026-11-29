@@ -1,8 +1,28 @@
+# ---
+# schema: .sigmaos-component JSON schema
+# ---
+
 [component]
 name = "sigmaos-sigma-sys"
+kind = "system"
 version = "0.1.0"
-description = "Userspace syscall shim standardizing memory, IPC, and I/O across SigmaOS components"
+format = "source"
+id = "sigmaos-sigmaos-sigma-sys"
 license = "GPL-3.0-or-later"
+description = "Userspace syscall shim standardizing memory, IPC, and I/O across SigmaOS components"
 
-[dependencies]
-sigmaos-sigma-kernel = "0.1"
+[component.metadata]
+category = "sigmaos"
+branch = "main"
+docs = "github-wiki"
+
+[contract]
+provides = ["sigmaos-sigma-sys"]
+depends_on = []
+
+[maturity]
+status = "Stable"
+test_evidence = "Unit tests passing"
+next_milestone = "Integration with system profile"
+
+# ---
