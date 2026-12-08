@@ -504,7 +504,10 @@ mod tests {
     }
     impl Syscall for Mock {
         fn call(&self, nr: u64, args: &[u64; 6]) -> i64 {
-            self.log.lock().unwrap().push((nr, *args));
+            self.log
+                .lock()
+                .unwrap_or_else(|e| e.into_inner())
+                .push((nr, *args));
             match nr {
                 nr::GETPID => 42,
                 nr::TIME => 1000,
@@ -528,13 +531,13 @@ mod tests {
     #[test]
     fn wrappers_dispatch() {
         let log = shared();
-        log.lock().unwrap().clear();
+        log.lock().unwrap_or_else(|e| e.into_inner()).clear();
 
         assert_eq!(getpid().unwrap(), 42);
         assert_eq!(time().unwrap(), 1000);
         assert_eq!(write(1, b"hi").unwrap(), 2);
 
-        let calls = log.lock().unwrap();
+        let calls = log.lock().unwrap_or_else(|e| e.into_inner());
         assert_eq!(calls[0].0, nr::GETPID);
         assert_eq!(calls[1].0, nr::TIME);
         assert_eq!(calls[2].0, nr::WRITE);
@@ -543,20 +546,20 @@ mod tests {
     #[test]
     fn print_writes_stdout() {
         let log = shared();
-        log.lock().unwrap().clear();
+        log.lock().unwrap_or_else(|e| e.into_inner()).clear();
         let _ = print("x");
-        let calls = log.lock().unwrap();
+        let calls = log.lock().unwrap_or_else(|e| e.into_inner());
         assert_eq!(calls.last().unwrap().1[0], 1); // fd 1
     }
 
     #[test]
     fn read_write_roundtrip() {
         let log = shared();
-        log.lock().unwrap().clear();
+        log.lock().unwrap_or_else(|e| e.into_inner()).clear();
         let mut buf = [0u8; 8];
         let _ = read(0, &mut buf);
         let _ = write(1, b"test");
-        let calls = log.lock().unwrap();
+        let calls = log.lock().unwrap_or_else(|e| e.into_inner());
         assert_eq!(calls[0].0, nr::READ);
         assert_eq!(calls[1].0, nr::WRITE);
     }
@@ -564,13 +567,13 @@ mod tests {
     #[test]
     fn file_operations() {
         let log = shared();
-        log.lock().unwrap().clear();
+        log.lock().unwrap_or_else(|e| e.into_inner()).clear();
         let _ = open("/tmp/test", 0);
         let _ = close(3);
         let _ = mkdir("/tmp/testdir");
         let _ = unlink("/tmp/test");
         let _ = remove_dir("/tmp/testdir");
-        let calls = log.lock().unwrap();
+        let calls = log.lock().unwrap_or_else(|e| e.into_inner());
         assert_eq!(calls[0].0, nr::OPEN);
         assert_eq!(calls[1].0, nr::CLOSE);
         assert_eq!(calls[2].0, nr::MKDIR);
@@ -581,12 +584,12 @@ mod tests {
     #[test]
     fn process_operations() {
         let log = shared();
-        log.lock().unwrap().clear();
+        log.lock().unwrap_or_else(|e| e.into_inner()).clear();
         let _ = spawn(b"/bin/sh");
         let _ = wait(1);
         let _ = wait_any();
         let _ = fork();
-        let calls = log.lock().unwrap();
+        let calls = log.lock().unwrap_or_else(|e| e.into_inner());
         assert_eq!(calls[0].0, nr::SPAWN);
         assert_eq!(calls[1].0, nr::WAIT);
         assert_eq!(calls[2].0, nr::WAIT);
@@ -596,11 +599,11 @@ mod tests {
     #[test]
     fn memory_operations() {
         let log = shared();
-        log.lock().unwrap().clear();
+        log.lock().unwrap_or_else(|e| e.into_inner()).clear();
         let _ = brk(0x1000);
         let _ = mmap(0x2000, 0x1000);
         let _ = munmap(0x2000, 0x1000);
-        let calls = log.lock().unwrap();
+        let calls = log.lock().unwrap_or_else(|e| e.into_inner());
         assert_eq!(calls[0].0, nr::BRK);
         assert_eq!(calls[1].0, nr::MMAP);
         assert_eq!(calls[2].0, nr::MUNMAP);
@@ -609,11 +612,11 @@ mod tests {
     #[test]
     fn pipe_and_dup() {
         let log = shared();
-        log.lock().unwrap().clear();
+        log.lock().unwrap_or_else(|e| e.into_inner()).clear();
         let _ = pipe();
         let _ = dup(0);
         let _ = dup2(0, 1);
-        let calls = log.lock().unwrap();
+        let calls = log.lock().unwrap_or_else(|e| e.into_inner());
         assert_eq!(calls[0].0, nr::PIPE);
         assert_eq!(calls[1].0, nr::DUP);
         assert_eq!(calls[2].0, nr::DUP2);
@@ -622,10 +625,10 @@ mod tests {
     #[test]
     fn mount_operations() {
         let log = shared();
-        log.lock().unwrap().clear();
+        log.lock().unwrap_or_else(|e| e.into_inner()).clear();
         let _ = mount("/dev/sda1", "/mnt", "ext4");
         let _ = umount("/mnt");
-        let calls = log.lock().unwrap();
+        let calls = log.lock().unwrap_or_else(|e| e.into_inner());
         assert_eq!(calls[0].0, nr::MOUNT);
         assert_eq!(calls[1].0, nr::UMOUNT);
     }
@@ -633,14 +636,14 @@ mod tests {
     #[test]
     fn info_operations() {
         let log = shared();
-        log.lock().unwrap().clear();
+        log.lock().unwrap_or_else(|e| e.into_inner()).clear();
         let mut buf = [0u8; 64];
         let _ = kernel_info(&mut buf);
         let _ = meminfo();
         let _ = procinfo();
         let _ = dmesg(&mut buf);
         let _ = statfs("/");
-        let calls = log.lock().unwrap();
+        let calls = log.lock().unwrap_or_else(|e| e.into_inner());
         assert_eq!(calls[0].0, nr::KERNEL_INFO);
         assert_eq!(calls[1].0, nr::MEMINFO);
         assert_eq!(calls[2].0, nr::PROCINFO);
