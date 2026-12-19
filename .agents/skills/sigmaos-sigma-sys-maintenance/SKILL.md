@@ -1,6 +1,6 @@
 ---
 name: sigmaos-sigma-sys-maintenance
-description: Maintain SigmaOS-sigma-sys (sigmaos): Userspace syscall shim standardizing memory, IPC, and I/O across SigmaOS components
+description: "Maintain SigmaOS-sigma-sys (sigmaos): Userspace syscall shim standardizing memory, IPC, and I/O across SigmaOS components"
 ---
 
 # SigmaOS-sigma-sys Maintenance & Parity Skill
