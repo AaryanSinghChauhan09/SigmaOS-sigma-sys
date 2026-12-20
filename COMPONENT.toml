@@ -9,7 +9,7 @@ version = "0.1.0"
 format = "source"
 id = "sigmaos-sigmaos-sigma-sys"
 license = "GPL-3.0-or-later"
-description = "Userspace syscall shim standardizing memory, IPC, and I/O across SigmaOS components"
+description = "a `no_std` userspace shim"
 
 [component.metadata]
 category = "sigmaos"
