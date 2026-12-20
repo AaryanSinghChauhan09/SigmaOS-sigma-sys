@@ -1,6 +1,6 @@
 # SigmaOS-sigma-sys
 
-Userspace syscall shim standardizing memory, IPC, and I/O across SigmaOS components
+a `no_std` userspace shim.
 
 ## Overview
 
