@@ -7,17 +7,17 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Current working status
 
 - **Component:** SigmaOS-sigma-sys
-- **Description:** Userspace syscall shim standardizing memory, IPC, and I/O across SigmaOS components
+- **Description:** a `no_std` userspace shim
 - **Implementation:** Rust crate — 4 source file(s), ~793 LOC
 - **Language:** rust · **Maturity:** Stable
 - **Tests:** no `tests/` dir · **CI workflows:** 1
-- **Last commit:** docs: sync AGENTS.md skills and add missing wiki Home.md (2026-12-20)
-- **Working tree:** clean
+- **Last commit:** docs(component): replace templated COMPONENT.toml description with real component description (2026-12-20)
+- **Working tree:** 1 uncommitted change(s)
 
 ## Connection status
 
 - **Origin:** https://github.com/AaryanSinghChauhan09/SigmaOS-sigma-sys.git
-- **Unpushed commits:** 0
+- **Unpushed commits:** 3
 - **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
 - **Provides:** sigmaos-sigma-sys
