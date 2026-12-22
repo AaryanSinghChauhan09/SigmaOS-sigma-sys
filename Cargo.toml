@@ -3,7 +3,7 @@ name = "sigmaos-sigma-sys"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS userspace syscall shim — safe wrappers over the kernel ABI"
+description = "a `no_std` userspace shim"
 
 [lib]
 name = "sigma_sys"
