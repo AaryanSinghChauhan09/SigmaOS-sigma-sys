@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** Userspace syscall shim standardizing memory, IPC, and I/O across SigmaOS components
+- **Description:** a `no_std` userspace shim
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `sigmaos-sigma-sys` · Version `0.1.0` · Kind `system` · Category `sigmaos`
 - **Declared Maturity:** `Stable` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
