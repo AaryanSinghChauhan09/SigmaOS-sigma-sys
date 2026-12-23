@@ -3,7 +3,7 @@
 # ---
 
 [component]
-name = "sigmaos-sigma-sys"
+name = "SigmaOS-sigma-sys"
 kind = "system"
 version = "0.1.0"
 format = "source"
