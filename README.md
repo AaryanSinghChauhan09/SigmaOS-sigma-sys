@@ -4,7 +4,7 @@
 - **Kind:** system
 - **Language:** Rust · **Maturity:** Stable
 - **Implementation:** Rust crate — 4 source file(s), ~793 non-empty LOC
-- **Tests:** none detected
+- **Tests:** inline/unit tests detected
 - **Provides:** `sigmaos-sigma-sys`
 
 ## Next milestone
